@@ -1,0 +1,13 @@
+# Local-only preview and reference images
+IMG_1278.JPG
+_preview-home.jpg
+_preview-home.png
+qa-home.jpg
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
