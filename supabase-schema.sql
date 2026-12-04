@@ -201,7 +201,7 @@ create policy "Admin delete product images"
   using (bucket_id = 'product-images' and public.is_admin());
 
 -- ----------------------------------------------------------------------------
--- 6. Starting collection (the 12 pieces shipped with the site)
+-- 6. Starting collection (the 6 dresses shipped with the site)
 -- ----------------------------------------------------------------------------
 insert into public.products
   (slug, name, category, price, compare_at_price, image_url, badge, featured,
@@ -263,28 +263,6 @@ values
     5
   ),
   (
-    'serwaa', 'Serwaa Tailored Set', 'sets', 840, null,
-    'assets/images/set-cream.jpg', 'New in', true,
-    '[{"name":"Cream","hex":"#eee1cd"},{"name":"Espresso","hex":"#3c2b23"}]'::jsonb,
-    '["XS","S","M","L","XL"]'::jsonb,
-    'The effortless route to looking put together. A softly structured cropped blazer and high-waist wide-leg trousers, cut in a fluid suiting fabric that travels well and dresses up with heels.',
-    'Fluid suiting — 70% viscose, 30% linen blend.',
-    'Dry clean recommended. Steam to refresh.',
-    'Relaxed tailored fit. Model is 5''9" and wears a size S.',
-    6
-  ),
-  (
-    'aurelia', 'Aurelia Sculpt Earrings', 'accessories', 260, null,
-    'assets/images/accessories.jpg', 'Bestseller', false,
-    '[{"name":"Gold","hex":"#b08d57"}]'::jsonb,
-    '["One size"]'::jsonb,
-    'Sculptural, light-catching and surprisingly weightless. The Aurelia earrings finish an evening look without competing with it. 18k gold plating over brass, nickel free.',
-    '18k gold-plated brass. Nickel free.',
-    'Keep away from perfume and water. Wipe with the cloth provided.',
-    'Drop 4.5 cm. Butterfly fastening.',
-    7
-  ),
-  (
     'vivian', 'Vivian Bias Slip', 'dresses', 720, 850,
     'assets/images/dress-burgundy.jpg', 'Last pieces', false,
     '[{"name":"Wine","hex":"#5d2430"}]'::jsonb,
@@ -293,50 +271,6 @@ values
     'Bias-cut satin — 100% polyester. Fully lined.',
     'Hand wash cold or dry clean. Cool iron on the reverse.',
     'Skimming bias fit. Model is 5''9" and wears a size S.',
-    8
-  ),
-  (
-    'abena', 'Abena Knit Co-ord', 'sets', 760, null,
-    'assets/images/set-sand.jpg', '', false,
-    '[{"name":"Sand","hex":"#cdb79c"},{"name":"Cocoa","hex":"#6b5142"}]'::jsonb,
-    '["XS","S","M","L","XL"]'::jsonb,
-    'Soft ribbed knit, a cropped top and a column midi skirt — the set that makes getting dressed feel like a day off. Wear together or separately with everything you already own.',
-    'Ribbed knit — 62% viscose, 33% nylon, 5% elastane.',
-    'Hand wash cold. Dry flat. Do not tumble dry.',
-    'Body-skimming stretch. Model is 5''9" and wears a size S.',
-    9
-  ),
-  (
-    'efua', 'Efua Satin Blouse', 'daytime', 540, null,
-    'assets/images/top-blush.jpg', 'New in', false,
-    '[{"name":"Blush","hex":"#dfbdb2"},{"name":"Ivory","hex":"#f1e8d8"}]'::jsonb,
-    '["XS","S","M","L","XL"]'::jsonb,
-    'A fluid satin blouse with a soft collar and a cuff you can roll. Tuck it into tailoring for work, or leave it loose over denim at the weekend — it does both beautifully.',
-    'Satin-back crepe — 100% polyester.',
-    'Hand wash cold or dry clean. Cool iron on the reverse.',
-    'Relaxed fit. Model is 5''9" and wears a size S.',
-    10
-  ),
-  (
-    'nia', 'Nia Gold Hoop Set', 'accessories', 180, null,
-    'assets/images/earrings-hoops.jpg', 'New in', false,
-    '[{"name":"Gold","hex":"#b08d57"}]'::jsonb,
-    '["One size"]'::jsonb,
-    'Two pairs, one box. Sculptural hoops in a polished gold finish — a slim pair for daytime and a bolder pair for the evening. Light enough to forget you are wearing them.',
-    '18k gold-plated brass. Nickel free.',
-    'Keep away from perfume and water. Wipe with the cloth provided.',
-    'Hoops measure 2.5 cm and 4 cm. Butterfly and hinge fastenings.',
-    11
-  ),
-  (
-    'ama', 'Ama Mini Shoulder Bag', 'accessories', 420, null,
-    'assets/images/bag-cream.jpg', 'New in', false,
-    '[{"name":"Cream","hex":"#e9ddc9"},{"name":"Tan","hex":"#b08a63"}]'::jsonb,
-    '["One size"]'::jsonb,
-    'Small enough to feel elegant, roomy enough for the essentials. The Ama is cut from structured vegan leather with a slim gold chain that tucks inside for a clutch moment.',
-    'Structured vegan leather with recycled lining. Gold-tone hardware.',
-    'Wipe with a soft dry cloth. Store in the dust bag.',
-    '20 × 12 × 6 cm. Chain drop 52 cm, removable.',
-    12
+    6
   )
 on conflict (slug) do nothing;

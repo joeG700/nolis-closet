@@ -62,7 +62,7 @@
       badge: row.badge || "",
       featured: Boolean(row.featured),
       colors: colors.length ? colors : [{ name: "As shown", hex: "#d8c3a7" }],
-      sizes: sizes.length ? sizes : ["One size"],
+      sizes: sizes.length ? sizes : ["XS", "S", "M", "L", "XL"],
       description: row.description || "",
       fabric: row.fabric || "",
       care: row.care || "",
@@ -81,7 +81,14 @@
         .order("created_at", { ascending: false });
       if (error) throw error;
       if (!Array.isArray(data)) return false;
-      PRODUCTS = data.map(mapProduct);
+      // The house sells dresses only: ignore any stale non-dress rows that may
+      // still be active in the database.
+      const dressCategories = CATEGORIES.filter((category) => category.key !== "all").map(
+        (category) => category.key
+      );
+      PRODUCTS = data
+        .filter((row) => dressCategories.includes(row.category))
+        .map(mapProduct);
       return true;
     } catch (error) {
       console.warn("Noli's Closet: using the offline catalogue.", error);
@@ -299,7 +306,7 @@
     if (!product) return;
     if (isSaved(id)) {
       wishlist = wishlist.filter((item) => item !== id);
-      toast("Removed from your saved pieces");
+      toast("Removed from your saved dresses");
     } else {
       wishlist = wishlist.concat(id);
       toast("Saved " + product.name);
@@ -427,7 +434,7 @@
         '<div class="cart-empty">' +
         icon.bag +
         "<h3>Your bag is waiting</h3>" +
-        "<p>Beautiful pieces sell quickly. Explore the collection and add your favourites here.</p>" +
+        "<p>Beautiful dresses sell quickly. Explore the collection and add your favourites here.</p>" +
         '<a class="btn btn--outline btn--small" href="shop.html">Explore the collection</a>' +
         "</div>";
       foot.hidden = true;
@@ -975,7 +982,7 @@
         tags.push({ label: label, action: "price" });
       }
       if (state.q) tags.push({ label: '"' + state.q + '"', action: "q" });
-      if (state.saved) tags.push({ label: "Saved pieces", action: "saved" });
+      if (state.saved) tags.push({ label: "Saved dresses", action: "saved" });
 
       activeWrap.innerHTML =
         tags
@@ -1002,18 +1009,18 @@
         : '<div class="empty-state" style="grid-column:1/-1">' +
           icon.search +
           "<h2>" +
-          (state.saved && !state.q && state.category === "all" ? "Nothing saved yet" : "No pieces found") +
+          (state.saved && !state.q && state.category === "all" ? "Nothing saved yet" : "No dresses found") +
           "</h2>" +
           "<p>" +
           (state.saved
-            ? "Tap the heart on any piece you love and it will be waiting for you here."
+            ? "Tap the heart on any dress you love and it will be waiting for you here."
             : "Try a different category, size or price range — or clear your filters to see the full collection.") +
           "</p>" +
           '<button class="btn btn--outline btn--small" type="button" data-clear="all">View the full collection</button>' +
           "</div>";
 
       if (countNode) {
-        countNode.textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+        countNode.textContent = list.length + (list.length === 1 ? " dress" : " dresses");
       }
       renderActive();
       syncWishlistUI();
@@ -1055,7 +1062,7 @@
     update();
 
     if (state.saved) {
-      toast("Showing your saved pieces");
+      toast("Showing your saved dresses");
     }
   }
 

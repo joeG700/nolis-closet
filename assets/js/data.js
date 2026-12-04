@@ -1,14 +1,14 @@
 /* ==========================================================================
-   NOLI'S CLOSET — Catalogue & site configuration
+   NOLI'S CLOSET — Dress catalogue & site configuration
    SITE and CATEGORIES drive every page. The PRODUCTS list below is the
    offline fallback: once Supabase is connected (supabase-config.js), the shop
-   loads the live catalogue from the database instead. Manage pieces in
+   loads the live catalogue from the database instead. Manage dresses in
    admin.html — not here.
    ========================================================================== */
 
 const SITE = {
   name: "Noli's Closet",
-  tagline: "Curated pieces for every occasion",
+  tagline: "Dresses for every occasion",
   whatsappNumber: "233501867426",
   whatsappDisplay: "050 186 7426",
   instagram: "https://www.instagram.com/nolis_closeth",
@@ -24,13 +24,10 @@ const SITE = {
 };
 
 const CATEGORIES = [
-  { key: "all", label: "All pieces" },
-  { key: "dresses", label: "Dresses" },
+  { key: "all", label: "All dresses" },
+  { key: "dresses", label: "Signature" },
   { key: "occasion", label: "Occasion" },
-  { key: "bridal", label: "Bridal & Guest" },
-  { key: "sets", label: "Two-Piece Sets" },
-  { key: "daytime", label: "Daytime" },
-  { key: "accessories", label: "Accessories" },
+  { key: "bridal", label: "Bridal & guest" },
 ];
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -122,40 +119,6 @@ let PRODUCTS = [
     fit: "Close fit. Model is 5'9\" and wears a size S.",
   },
   {
-    id: "serwaa",
-    name: "Serwaa Tailored Set",
-    category: "sets",
-    price: 840,
-    image: "assets/images/set-cream.jpg",
-    alt: "Model wearing the Serwaa cream cropped blazer and wide-leg trouser set",
-    badge: "New in",
-    featured: true,
-    colors: [{ name: "Cream", hex: "#eee1cd" }, { name: "Espresso", hex: "#3c2b23" }],
-    sizes: ["XS", "S", "M", "L", "XL"],
-    description:
-      "The effortless route to looking put together. A softly structured cropped blazer and high-waist wide-leg trousers, cut in a fluid suiting fabric that travels well and dresses up with heels.",
-    fabric: "Fluid suiting — 70% viscose, 30% linen blend.",
-    care: "Dry clean recommended. Steam to refresh.",
-    fit: "Relaxed tailored fit. Model is 5'9\" and wears a size S.",
-  },
-  {
-    id: "aurelia",
-    name: "Aurelia Sculpt Earrings",
-    category: "accessories",
-    price: 260,
-    image: "assets/images/accessories.jpg",
-    alt: "Sculptural gold statement earrings and a fine gold chain on cream silk",
-    badge: "Bestseller",
-    featured: false,
-    colors: [{ name: "Gold", hex: "#b08d57" }],
-    sizes: ["One size"],
-    description:
-      "Sculptural, light-catching and surprisingly weightless. The Aurelia earrings finish an evening look without competing with it. 18k gold plating over brass, nickel free.",
-    fabric: "18k gold-plated brass. Nickel free.",
-    care: "Keep away from perfume and water. Wipe with the cloth provided.",
-    fit: "Drop 4.5 cm. Butterfly fastening.",
-  },
-  {
     id: "vivian",
     name: "Vivian Bias Slip",
     category: "dresses",
@@ -173,74 +136,6 @@ let PRODUCTS = [
     care: "Hand wash cold or dry clean. Cool iron on the reverse.",
     fit: "Skimming bias fit. Model is 5'9\" and wears a size S.",
   },
-  {
-    id: "abena",
-    name: "Abena Knit Co-ord",
-    category: "sets",
-    price: 760,
-    image: "assets/images/set-sand.jpg",
-    alt: "Model wearing the Abena sand ribbed knit top and midi skirt set",
-    badge: "",
-    featured: false,
-    colors: [{ name: "Sand", hex: "#cdb79c" }, { name: "Cocoa", hex: "#6b5142" }],
-    sizes: ["XS", "S", "M", "L", "XL"],
-    description:
-      "Soft ribbed knit, a cropped top and a column midi skirt — the set that makes getting dressed feel like a day off. Wear together or separately with everything you already own.",
-    fabric: "Ribbed knit — 62% viscose, 33% nylon, 5% elastane.",
-    care: "Hand wash cold. Dry flat. Do not tumble dry.",
-    fit: "Body-skimming stretch. Model is 5'9\" and wears a size S.",
-  },
-  {
-    id: "efua",
-    name: "Efua Satin Blouse",
-    category: "daytime",
-    price: 540,
-    image: "assets/images/top-blush.jpg",
-    alt: "Model wearing the Efua blush satin blouse with cream wide-leg trousers",
-    badge: "New in",
-    featured: false,
-    colors: [{ name: "Blush", hex: "#dfbdb2" }, { name: "Ivory", hex: "#f1e8d8" }],
-    sizes: ["XS", "S", "M", "L", "XL"],
-    description:
-      "A fluid satin blouse with a soft collar and a cuff you can roll. Tuck it into tailoring for work, or leave it loose over denim at the weekend — it does both beautifully.",
-    fabric: "Satin-back crepe — 100% polyester.",
-    care: "Hand wash cold or dry clean. Cool iron on the reverse.",
-    fit: "Relaxed fit. Model is 5'9\" and wears a size S.",
-  },
-  {
-    id: "nia",
-    name: "Nia Gold Hoop Set",
-    category: "accessories",
-    price: 180,
-    image: "assets/images/earrings-hoops.jpg",
-    alt: "Pair of sculptural gold hoop earrings resting on cream silk",
-    badge: "New in",
-    featured: false,
-    colors: [{ name: "Gold", hex: "#b08d57" }],
-    sizes: ["One size"],
-    description:
-      "Two pairs, one box. Sculptural hoops in a polished gold finish — a slim pair for daytime and a bolder pair for the evening. Light enough to forget you are wearing them.",
-    fabric: "18k gold-plated brass. Nickel free.",
-    care: "Keep away from perfume and water. Wipe with the cloth provided.",
-    fit: "Hoops measure 2.5 cm and 4 cm. Butterfly and hinge fastenings.",
-  },
-  {
-    id: "ama",
-    name: "Ama Mini Shoulder Bag",
-    category: "accessories",
-    price: 420,
-    image: "assets/images/bag-cream.jpg",
-    alt: "Structured cream leather mini shoulder bag with a gold clasp",
-    badge: "New in",
-    featured: false,
-    colors: [{ name: "Cream", hex: "#e9ddc9" }, { name: "Tan", hex: "#b08a63" }],
-    sizes: ["One size"],
-    description:
-      "Small enough to feel elegant, roomy enough for the essentials. The Ama is cut from structured vegan leather with a slim gold chain that tucks inside for a clutch moment.",
-    fabric: "Structured vegan leather with recycled lining. Gold-tone hardware.",
-    care: "Wipe with a soft dry cloth. Store in the dust bag.",
-    fit: "20 × 12 × 6 cm. Chain drop 52 cm, removable.",
-  },
 ];
 
 const COLLECTIONS = [
@@ -252,11 +147,11 @@ const COLLECTIONS = [
     alt: "Champagne sequin gown from the evening collection",
   },
   {
-    title: "Daytime Elegance",
-    kicker: "Soft tailoring, easy satin",
-    category: "daytime",
-    image: "assets/images/top-blush.jpg",
-    alt: "Blush satin blouse and cream trousers from the daytime collection",
+    title: "The Signature Edit",
+    kicker: "Satin, pleats and bias cuts",
+    category: "dresses",
+    image: "assets/images/dress-chocolate.jpg",
+    alt: "Chocolate satin draped midi dress from the signature collection",
   },
   {
     title: "Bridal & Guest",

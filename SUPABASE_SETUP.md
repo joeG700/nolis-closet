@@ -10,7 +10,7 @@ Noli's Closet is a static site. Supabase gives it a live backend without a serve
 | Contact & styling enquiries | `enquiries` table | Admin only |
 
 The storefront reads products straight from Supabase. `admin.html` is the private
-shop manager where you add, edit, photo-shoot, archive and delete pieces — no code
+shop manager where you add, edit, photo-shoot, archive and delete dresses — no code
 changes needed for new arrivals.
 
 ## 1. Create the project
@@ -20,7 +20,7 @@ changes needed for new arrivals.
    fast). Save the database password somewhere private.
 2. Open **SQL Editor → New query**. Paste the whole of `supabase-schema.sql` and
    click **Run**. This creates the three tables, the photo bucket, the security
-   rules and the starting twelve pieces.
+   rules and the starting six dresses.
 3. Open **Project Settings → API** and copy:
    - **Project URL** (looks like `https://xxxxxxxx.supabase.co`)
    - **Publishable key** (or the legacy **anon** key)
@@ -74,11 +74,11 @@ For the link to work, add your site to **Authentication → URL Configuration**:
 
 Open `admin.html` and sign in.
 
-**Products** — *New product* opens the editor: name, category, price, optional
+**Dresses** — *New dress* opens the editor: name, category, price, optional
 was-price, badge, feature/availability switches, description, fabric, care, fit,
 colours, sizes and a photo. Photos (up to 8 MB) upload to the public bucket.
-Products appear in the shop in `sort order` (lowest first); the home page shows
-the first four marked **featured**. *Archive* hides a piece without deleting it;
+Dresses appear in the shop in `sort order` (lowest first); the home page shows
+the first four marked **featured**. *Archive* hides a dress without deleting it;
 *Delete* removes it and its photo permanently.
 
 **Enquiries** — every contact form and styling request, with name, contact,
@@ -92,17 +92,20 @@ are ready to send a campaign.
 - The Free plan can pause a project after about a week without activity. Store
   visits query the products table, which keeps it active while the shop is used.
   Check Supabase's current quotas and pricing before enabling paid usage.
-- The SQL is safe to re-run. Seeded products are kept (`on conflict do nothing`);
-  your edits, new products and sign-ups are never overwritten.
+- The SQL is safe to re-run. Seeded dresses are kept (`on conflict do nothing`);
+  your edits, new dresses and sign-ups are never overwritten.
 - Images uploaded through the admin are stored in Supabase, so they survive any
-  redeploy of the static site. The twelve starting photos ship with the site in
+  redeploy of the static site. The seeded dress photos ship with the site in
   `assets/images/`.
+- Upgrading from the original catalogue? Run
+  `supabase-cleanup-dresses-only.sql` once in the SQL Editor to remove the old
+  non-dress items. It is safe to re-run and never touches enquiries or subscribers.
 
 ## Troubleshooting
 
 | Symptom | Fix |
 | --- | --- |
-| Shop shows the starting pieces but admin says "Connect the Supabase project" | `supabase-config.js` still has empty `url`/`anonKey`. |
+| Shop shows the starting dresses but admin says "Connect the Supabase project" | `supabase-config.js` still has empty `url`/`anonKey`. |
 | Admin sign-in fails with "Invalid login credentials" | User not created, or password wrong — reset it from the login screen. |
 | "new row violates row-level security policy" | Signed-in email is not the one in `public.is_admin()`; update the SQL function and re-run it. |
 | Photo upload fails | Run the storage section of the schema again; check the file is under 8 MB. |

@@ -651,7 +651,7 @@
       <div class="auth-card">
         <span class="eyebrow">Private</span>
         <h1>Shop manager</h1>
-        <p class="lead">Sign in to add pieces, update prices and read enquiries.</p>
+        <p class="lead">Sign in to add dresses, update prices and read enquiries.</p>
         <p class="message" id="loginMessage" role="status" aria-live="polite"></p>
 
         <form id="loginForm" class="stack" novalidate>
@@ -700,7 +700,7 @@
       </div>
 
       <nav class="tabs" aria-label="Shop manager sections">
-        <button class="tab is-active" type="button" data-tab="products">Products <span class="tab-count" id="productCount">0</span></button>
+        <button class="tab is-active" type="button" data-tab="products">Dresses <span class="tab-count" id="productCount">0</span></button>
         <button class="tab" type="button" data-tab="enquiries">Enquiries <span class="tab-count" id="enquiryCount" hidden>0</span></button>
         <button class="tab" type="button" data-tab="subscribers">Closet List <span class="tab-count" id="subscriberCount" hidden>0</span></button>
       </nav>
@@ -710,17 +710,17 @@
       <!-- Products -->
       <section data-panel="products">
         <div class="panel-toolbar">
-          <p class="panel-note">Lowest sort order shows first. The home page uses the first four pieces marked <em>featured</em>. Archived pieces stay in the database but leave the shop.</p>
-          <button class="btn btn--small" id="newProduct" type="button">+ New product</button>
+          <p class="panel-note">Lowest sort order shows first. The home page uses the first four dresses marked <em>featured</em>. Archived dresses stay in the database but leave the shop.</p>
+          <button class="btn btn--small" id="newProduct" type="button">+ New dress</button>
         </div>
 
         <div class="admin-grid">
           <section class="card editor">
-            <h2 id="formTitle">Add a product</h2>
+            <h2 id="formTitle">Add a dress</h2>
             <form id="productForm" class="stack" novalidate>
               <input id="productId" type="hidden">
 
-              <label class="field"><span>Product name</span><input id="productName" type="text" maxlength="100" required></label>
+              <label class="field"><span>Dress name</span><input id="productName" type="text" maxlength="100" required></label>
 
               <div class="form-row">
                 <label class="field"><span>Category</span><select id="productCategory" required></select></label>
@@ -759,10 +759,10 @@
                 <button class="text-btn" id="addColor" type="button">+ Add a colour</button>
               </fieldset>
 
-              <label class="field"><span>Product photo <span class="hint">JPG, PNG or WebP · up to 8&nbsp;MB</span></span>
+              <label class="field"><span>Dress photo <span class="hint">JPG, PNG or WebP · up to 8&nbsp;MB</span></span>
                 <input id="productImage" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
               </label>
-              <img class="preview" id="imagePreview" alt="Selected product photo" hidden>
+              <img class="preview" id="imagePreview" alt="Selected dress photo" hidden>
 
               <div class="form-row">
                 <label class="field"><span>Sort order <span class="hint">lower shows first</span></span><input id="productSort" type="number" step="1" value="0"></label>
@@ -776,7 +776,7 @@
               </div>
 
               <div class="form-actions">
-                <button class="btn" id="saveProduct" type="submit">Save product</button>
+                <button class="btn" id="saveProduct" type="submit">Save dress</button>
                 <button class="btn btn--ghost" id="cancelEdit" type="button" hidden>Cancel edit</button>
               </div>
             </form>
@@ -816,7 +816,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
   <script src="supabase-config.js?v=1"></script>
-  <script src="assets/js/data.js?v=2"></script>
+  <script src="assets/js/data.js?v=3"></script>
   <script>
     (function () {
       "use strict";
@@ -831,17 +831,14 @@
           : null;
       const adminEmails = (config.adminEmails || []).map((email) => String(email).toLowerCase());
       const CURRENCY = (typeof SITE !== "undefined" && SITE.currency) || "GH₵";
-      const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL", "One size"];
+      const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL"];
       const categoryList =
         typeof CATEGORIES !== "undefined"
           ? CATEGORIES.filter((category) => category.key !== "all")
           : [
-              { key: "dresses", label: "Dresses" },
+              { key: "dresses", label: "Signature" },
               { key: "occasion", label: "Occasion" },
               { key: "bridal", label: "Bridal & Guest" },
-              { key: "sets", label: "Two-Piece Sets" },
-              { key: "daytime", label: "Daytime" },
-              { key: "accessories", label: "Accessories" },
             ];
 
       let products = [];
@@ -878,7 +875,7 @@
           .replace(/[̀-ͯ]/g, "")
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "")
-          .slice(0, 60) || "piece";
+          .slice(0, 60) || "dress";
 
       const randomId = () =>
         (window.crypto && crypto.randomUUID)
@@ -981,19 +978,6 @@
           (size) =>
             `<label class="size-check"><input type="checkbox" value="${size}" data-size-option> ${escapeHtml(size)}</label>`
         ).join("");
-
-        wrap.addEventListener("change", (event) => {
-          const input = event.target.closest("[data-size-option]");
-          if (!input) return;
-          if (input.value === "One size" && input.checked) {
-            $$("[data-size-option]", wrap).forEach((item) => {
-              if (item !== input) item.checked = false;
-            });
-          } else if (input.checked) {
-            const oneSize = $('[data-size-option][value="One size"]', wrap);
-            if (oneSize) oneSize.checked = false;
-          }
-        });
       }
 
       function addColorRow(name = "", hex = "#b08d57") {
@@ -1045,8 +1029,8 @@
         $("#productFeatured").checked = false;
         $("#productSort").value = "0";
         $("#productCategory").value = categoryList[0] ? categoryList[0].key : "dresses";
-        $("#formTitle").textContent = "Add a product";
-        $("#saveProduct").textContent = "Save product";
+        $("#formTitle").textContent = "Add a dress";
+        $("#saveProduct").textContent = "Save dress";
         $("#cancelEdit").hidden = true;
         $("#imagePreview").hidden = true;
         $("#imagePreview").removeAttribute("src");
@@ -1082,8 +1066,8 @@
         $("#productSort").value = product.sort_order ?? 0;
         $("#productFeatured").checked = Boolean(product.featured);
         $("#productActive").checked = Boolean(product.active);
-        $("#formTitle").textContent = "Edit product";
-        $("#saveProduct").textContent = "Update product";
+        $("#formTitle").textContent = "Edit dress";
+        $("#saveProduct").textContent = "Update dress";
         $("#cancelEdit").hidden = false;
         $("#productImage").value = "";
         $("#imagePreview").hidden = !product.image_url;
@@ -1105,13 +1089,13 @@
 
         $("#productCount").textContent = products.length;
         $("#listMeta").textContent = products.length
-          ? products.length + (products.length === 1 ? " piece" : " pieces")
+          ? products.length + (products.length === 1 ? " dress" : " dresses")
           : "";
 
         if (!products.length) {
           const empty = document.createElement("p");
           empty.className = "empty";
-          empty.textContent = "No products yet. Add your first piece on the left.";
+          empty.textContent = "No dresses yet. Add your first dress on the left.";
           list.append(empty);
           return;
         }
@@ -1198,7 +1182,7 @@
           message($("#adminMessage"), error.message, "error");
           return;
         }
-        toast(product.active ? "Product archived — it is hidden from the shop." : "Product restored to the shop.");
+        toast(product.active ? "Dress archived — it is hidden from the shop." : "Dress restored to the shop.");
         message($("#adminMessage"), "");
         await loadProducts();
       }
@@ -1216,7 +1200,7 @@
           return;
         }
         if (selectedProduct && selectedProduct.id === product.id) resetForm();
-        toast("Product deleted.");
+        toast("Dress deleted.");
         message($("#adminMessage"), "");
         await loadProducts();
       }
@@ -1442,7 +1426,7 @@
         event.preventDefault();
         const button = $("#saveProduct");
         button.disabled = true;
-        message($("#adminMessage"), "Saving product…");
+        message($("#adminMessage"), "Saving dress…");
 
         let uploadedPath = "";
         try {
@@ -1455,7 +1439,7 @@
           const colors = collectColors();
           const file = $("#productImage").files[0];
 
-          if (!name) throw new Error("Give the piece a name.");
+          if (!name) throw new Error("Give the dress a name.");
           if (!Number.isFinite(price) || price < 0) throw new Error("Enter a valid price.");
           if (compare !== null && (!Number.isFinite(compare) || compare < 0)) {
             throw new Error("The was-price must be a valid number.");
@@ -1513,10 +1497,10 @@
           resetForm();
           await loadProducts();
           message($("#adminMessage"), "");
-          toast(wasEditing ? "Product updated." : "Product added to the collection.");
+          toast(wasEditing ? "Dress updated." : "Dress added to the collection.");
         } catch (error) {
           if (uploadedPath) await client.storage.from("product-images").remove([uploadedPath]);
-          message($("#adminMessage"), error.message || "Could not save the product.", "error");
+          message($("#adminMessage"), error.message || "Could not save the dress.", "error");
         } finally {
           button.disabled = false;
         }
