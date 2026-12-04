@@ -11,3 +11,6 @@ Thumbs.db
 # Editor settings
 .vscode/
 .idea/
+
+# Reference snapshots
+_ref-*.html
