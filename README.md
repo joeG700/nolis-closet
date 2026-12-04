@@ -9,7 +9,6 @@ catalogue, private shop manager and WhatsApp checkout.
 | --- | --- |
 | `index.html` | Home, featured dresses, lookbook |
 | `shop.html` | Full collection with category, size, price and search filters |
-| `about.html` | The house story |
 | `contact.html` | Contact, delivery and FAQs |
 | `admin.html` | Private shop manager (product CRUD, enquiries, subscribers) |
 
