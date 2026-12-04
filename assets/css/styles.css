@@ -1978,6 +1978,60 @@ h4 {
   background: var(--rose-soft);
 }
 
+/* Editorial variant: a portrait brand card sits beside the story copy
+   instead of being cropped into a full-bleed banner. */
+.about-hero--editorial {
+  display: block;
+  min-height: 0;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--cream);
+  color: var(--espresso);
+}
+
+.about-hero--editorial::after {
+  display: none;
+}
+
+.about-hero--editorial .about-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(260px, 0.72fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: 0;
+}
+
+.about-hero--editorial h1 {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+}
+
+.about-hero--editorial p {
+  color: var(--muted);
+}
+
+.about-hero--editorial .eyebrow {
+  color: var(--gold);
+}
+
+.about-hero--editorial .eyebrow::before {
+  background: var(--gold);
+}
+
+.about-hero-card {
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.about-hero--editorial .about-hero-card img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -3276,6 +3330,20 @@ h4 {
 
   .about-hero {
     min-height: 420px;
+  }
+
+  .about-hero--editorial {
+    min-height: 0;
+  }
+
+  .about-hero--editorial .about-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-hero-card {
+    justify-self: center;
+    max-width: 400px;
   }
 
   .stat-band {
