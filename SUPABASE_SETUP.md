@@ -7,7 +7,7 @@ Noli's Closet is a static site. Supabase gives it a live backend without a serve
 | Product catalogue | `products` table | Everyone (active items); admin sees archived too |
 | Product photography | `product-images` storage bucket | Everyone (public read); admin uploads |
 | Closet List sign-ups | `subscribers` table | Admin only |
-| Contact & styling enquiries | `enquiries` table | Admin only |
+| Contact enquiries | `enquiries` table | Admin only |
 
 The storefront reads products straight from Supabase. `admin.html` is the private
 shop manager where you add, edit, photo-shoot, archive and delete dresses — no code
@@ -75,13 +75,13 @@ For the link to work, add your site to **Authentication → URL Configuration**:
 Open `admin.html` and sign in.
 
 **Dresses** — *New dress* opens the editor: name, category, price, optional
-was-price, badge, feature/availability switches, description, fabric, care, fit,
+was-price, badge, feature/availability switches, description, fit,
 colours, sizes and a photo. Photos (up to 8 MB) upload to the public bucket.
 Dresses appear in the shop in `sort order` (lowest first); the home page shows
 the first four marked **featured**. *Archive* hides a dress without deleting it;
 *Delete* removes it and its photo permanently.
 
-**Enquiries** — every contact form and styling request, with name, contact,
+**Enquiries** — every message from the contact form, with name, contact,
 occasion and message. Mark them handled as you reply.
 
 **Subscribers** — everyone who joined the Closet List. Copy the full list when you
@@ -97,9 +97,10 @@ are ready to send a campaign.
 - Images uploaded through the admin are stored in Supabase, so they survive any
   redeploy of the static site. The seeded dress photos ship with the site in
   `assets/images/`.
-- Upgrading from the original catalogue? Run
-  `supabase-cleanup-dresses-only.sql` once in the SQL Editor to remove the old
-  non-dress items. It is safe to re-run and never touches enquiries or subscribers.
+- Upgrading from an earlier catalogue? Run
+  `supabase-migration-dresses-only.sql` once in the SQL Editor to remove the old
+  non-dress items and refresh the product copy. It is safe to re-run and never
+  touches enquiries or subscribers.
 
 ## Troubleshooting
 

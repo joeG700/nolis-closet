@@ -739,12 +739,7 @@
                 <label class="field"><span>Was price <span class="hint">optional</span></span><input id="productCompare" type="number" min="0" step="0.01" placeholder="For a sale"></label>
               </div>
 
-              <label class="field"><span>Description</span><textarea id="productDescription" rows="4" maxlength="1200" placeholder="How it fits, how it feels, where to wear it."></textarea></label>
-
-              <div class="form-row">
-                <label class="field"><span>Fabric</span><input id="productFabric" type="text" maxlength="160" placeholder="Heavyweight satin — 97% polyester…"></label>
-                <label class="field"><span>Care</span><input id="productCare" type="text" maxlength="160" placeholder="Dry clean recommended…"></label>
-              </div>
+              <label class="field"><span>Description</span><textarea id="productDescription" rows="4" maxlength="1200" placeholder="How it fits and where to wear it."></textarea></label>
 
               <label class="field"><span>Fit notes</span><input id="productFit" type="text" maxlength="200" placeholder="True to size. Model is 5'9&quot; and wears a size S."></label>
 
@@ -795,7 +790,7 @@
       <!-- Enquiries -->
       <section data-panel="enquiries" hidden>
         <div class="panel-toolbar">
-          <p class="panel-note">Every message from the contact form and styling requests. Mark each one handled once you've replied.</p>
+          <p class="panel-note">Every message from the contact form. Mark each one handled once you've replied.</p>
           <button class="text-btn" id="refreshEnquiries" type="button">Refresh</button>
         </div>
         <div id="enquiryList" class="stack-list" aria-live="polite"></div>
@@ -816,7 +811,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
   <script src="supabase-config.js?v=1"></script>
-  <script src="assets/js/data.js?v=3"></script>
+  <script src="assets/js/data.js?v=4"></script>
   <script>
     (function () {
       "use strict";
@@ -1060,8 +1055,6 @@
         $("#productPrice").value = product.price ?? "";
         $("#productCompare").value = product.compare_at_price ?? "";
         $("#productDescription").value = product.description || "";
-        $("#productFabric").value = product.fabric || "";
-        $("#productCare").value = product.care || "";
         $("#productFit").value = product.fit || "";
         $("#productSort").value = product.sort_order ?? 0;
         $("#productFeatured").checked = Boolean(product.featured);
@@ -1475,8 +1468,6 @@
             featured: $("#productFeatured").checked,
             active: $("#productActive").checked,
             description: $("#productDescription").value.trim(),
-            fabric: $("#productFabric").value.trim(),
-            care: $("#productCare").value.trim(),
             fit: $("#productFit").value.trim(),
             colors,
             sizes,

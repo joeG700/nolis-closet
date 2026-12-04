@@ -64,8 +64,6 @@
       colors: colors.length ? colors : [{ name: "As shown", hex: "#d8c3a7" }],
       sizes: sizes.length ? sizes : ["XS", "S", "M", "L", "XL"],
       description: row.description || "",
-      fabric: row.fabric || "",
-      care: row.care || "",
       fit: row.fit || "",
     };
   }
@@ -725,14 +723,8 @@
       "</button>" +
       "    </div>" +
       '    <div class="modal-meta">' +
-      "      <div><strong>Fabric</strong><span>" +
-      product.fabric +
-      "</span></div>" +
       "      <div><strong>Fit</strong><span>" +
       product.fit +
-      "</span></div>" +
-      "      <div><strong>Care</strong><span>" +
-      product.care +
       "</span></div>" +
       "      <div><strong>Delivery</strong><span>Accra 24–48 hours · nationwide &amp; worldwide quoted on WhatsApp.</span></div>" +
       "    </div>" +
