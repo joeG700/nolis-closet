@@ -20,7 +20,7 @@ const SITE = {
   location: "Accra, Ghana",
   currency: "GH₵",
   deliveryNote:
-    "Complimentary delivery within Accra on orders over GH₵800. Nationwide and worldwide shipping quoted on WhatsApp.",
+    "Delivery within Accra in 48 hours. Rider fees are paid directly to the rider. Outside Accra, orders travel by parcel office or bus service and the cost is confirmed with you. In-store pickup available.",
 };
 
 const CATEGORIES = [

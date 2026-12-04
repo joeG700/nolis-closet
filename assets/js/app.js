@@ -390,7 +390,7 @@
       '  <div class="drawer-body" data-cart-body></div>' +
       '  <div class="drawer-foot" data-cart-foot>' +
       '    <div class="cart-total"><span>Subtotal</span><strong data-cart-total>GH₵ 0</strong></div>' +
-      '    <p class="drawer-note">Delivery is calculated on confirmation. Complimentary delivery within Accra on orders over GH₵800.</p>' +
+      '    <p class="drawer-note">Delivery within Accra in 48 hours. Rider fees are paid directly to the rider and vary by location. Outside Accra, we quote once your order is confirmed. In-store pickup available.</p>' +
       '    <button class="btn btn--full" type="button" data-checkout>Complete order on WhatsApp ' +
       icon.whatsapp +
       "</button>" +
@@ -548,7 +548,7 @@
       lines.join("\n") +
       "\n\nSubtotal: " +
       money(cartSubtotal()) +
-      "\n\nName:\nDelivery area:\nPreferred delivery date:\n\nThank you!";
+      "\n\nName:\nDelivery area or pickup:\nPreferred delivery date:\n\nThank you!";
     window.open(
       "https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent(message),
       "_blank",
@@ -726,7 +726,7 @@
       "      <div><strong>Fit</strong><span>" +
       product.fit +
       "</span></div>" +
-      "      <div><strong>Delivery</strong><span>Accra 24–48 hours · nationwide &amp; worldwide quoted on WhatsApp.</span></div>" +
+      "      <div><strong>Delivery</strong><span>Accra within 48 hours · outside Accra via parcel or bus, cost confirmed on WhatsApp.</span></div>" +
       "    </div>" +
       '    <div class="size-guide" data-size-guide-panel hidden>' +
       "      <table><caption>Body measurements in inches</caption><thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead>" +
